@@ -2,8 +2,15 @@
 <section class="page-section">
   <h2>Service Project Categories</h2>
   <ul class="category-list">
-    <% categories.forEach(category => { %>
-      <li class="category-item"><%= category.category_name %></li>
+    <% categories.forEach((category) => { %>
+      <li class="category-item">
+        <img
+          src="/images/<%= category.image || 'category-default.png' %>"
+          alt="<%= category.category_name %> category icon"
+          class="category-image"
+        >
+        <span><%= category.category_name %></span>
+      </li>
     <% }); %>
   </ul>
 </section>
