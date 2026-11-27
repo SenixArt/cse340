@@ -4,7 +4,9 @@
   --accent-color: #94d2bd;
   --bg-color: #f8f9fa;
   --text-color: #2b2d42;
+  --muted-text: #4a4e69;
   --card-bg: #ffffff;
+  --border-color: #dee2e6;
   --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -24,10 +26,17 @@ body {
   min-height: 100vh;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
 .site-header {
   background-color: var(--primary-color);
-  color: #fff;
+  color: #ffffff;
   padding: 1rem 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .header-container {
@@ -40,6 +49,12 @@ body {
   gap: 1rem;
 }
 
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
 .site-nav ul {
   display: flex;
   list-style: none;
@@ -50,11 +65,14 @@ body {
   color: #ffffff;
   text-decoration: none;
   font-weight: 600;
-  transition: color 0.2s ease;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .site-nav a:hover {
   color: var(--accent-color);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .main-content {
@@ -65,10 +83,40 @@ body {
   padding: 0 1.5rem;
 }
 
+.hero {
+  background-color: var(--card-bg);
+  border-left: 6px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.hero h2 {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  color: var(--muted-text);
+  font-size: 1.1rem;
+  max-width: 65ch;
+}
+
+.page-section h2 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.page-section > p {
+  color: var(--muted-text);
+  margin-bottom: 1rem;
+}
+
 .category-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -76,31 +124,57 @@ body {
 .category-item {
   background-color: var(--card-bg);
   border-left: 4px solid var(--secondary-color);
-  padding: 1rem 1.5rem;
-  border-radius: 4px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  font-size: 1.1rem;
-  font-weight: 500;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.category-image {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
 
 .card {
   background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 1.25rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card h3 {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: var(--muted-text);
+  font-size: 0.98rem;
 }
 
 .card-image {
-  max-width: 100%;
-  height: auto;
-  border-radius: 4px;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
 .site-footer {
@@ -116,9 +190,17 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .site-nav ul {
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  .hero {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
   }
 }
