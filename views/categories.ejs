@@ -4,12 +4,7 @@
   <ul class="category-list">
     <% categories.forEach((category) => { %>
       <li class="category-item">
-        <img
-          src="/images/<%= category.image || 'category-default.png' %>"
-          alt="<%= category.category_name %> category icon"
-          class="category-image"
-        >
-        <span><%= category.category_name %></span>
+        <span><%= category.category_name || category.name || category %></span>
       </li>
     <% }); %>
   </ul>
