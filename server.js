@@ -2,7 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getCategories } from './src/models/categories.js';
+import categoriesRoute from './src/routes/categoriesRoute.js';
 
 dotenv.config();
 
@@ -30,14 +30,18 @@ app.get('/projects', async (req, res) => {
   res.render('projects', { title: 'Service Projects' });
 });
 
-app.get('/categories', async (req, res) => {
-  try {
-    const categories = await getCategories();
-    res.render('categories', { title: 'Service Project Categories', categories });
-  } catch (error) {
-    console.error('Error fetching categories:', error);
-    res.status(500).send('Internal Server Error');
-  }
+// Rutas de categorías (/categories y /category/:id) delegadas a MVC
+app.use('/', categoriesRoute);
+
+// Manejador de rutas no encontradas (404)
+app.use((req, res) => {
+  res.status(404).send('Page Not Found');
+});
+
+// Manejador global de errores (500)
+app.use((err, req, res, next) => {
+  console.error('Server error:', err);
+  res.status(err.status || 500).send(err.status === 404 ? 'Not Found' : 'Internal Server Error');
 });
 
 // Inicio del servidor
