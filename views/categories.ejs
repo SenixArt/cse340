@@ -4,7 +4,9 @@
   <ul class="category-list">
     <% categories.forEach((category) => { %>
       <li class="category-item">
-        <span><%= category.category_name || category.name || category %></span>
+        <a href="/category/<%= category.category_id || category.id %>">
+          <%= category.category_name || category.name || category %>
+        </a>
       </li>
     <% }); %>
   </ul>
