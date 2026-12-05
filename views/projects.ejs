@@ -1,26 +1,30 @@
 <%- include('partials/header') %>
 <section class="page-section">
-  <h2>Active Service Projects</h2>
+  <h2><%= title %></h2>
   <p>Explore upcoming initiatives and get involved today.</p>
 
-  <div class="card-grid">
-    <article class="card">
-      <img src="/images/project-cleanup.png" alt="Volunteers cleaning a local park" class="card-image">
-      <h3>Neighborhood Clean-Up</h3>
-      <p>Join us as we clean up local parks and streets to protect our environment.</p>
-    </article>
-
-    <article class="card">
-      <img src="/images/project-tutoring.png" alt="Students studying during tutoring session" class="card-image">
-      <h3>After-School Tutoring</h3>
-      <p>Help elementary students with homework and basic reading skills.</p>
-    </article>
-
-    <article class="card">
-      <img src="/images/project-food-bank.png" alt="Food boxes prepared for community distribution" class="card-image">
-      <h3>Food Bank Distribution</h3>
-      <p>Package and distribute food boxes to families in need within the community.</p>
-    </article>
-  </div>
+  <% if (projects && projects.length > 0) { %>
+    <div class="card-grid">
+      <% projects.forEach((project) => { %>
+        <article class="card">
+          <img
+            src="/images/<%= project.image_filename %>"
+            alt="<%= project.title %>"
+            class="card-image"
+          >
+          <h3><%= project.title %></h3>
+          <p><%= project.description %></p>
+          <p><strong>Organization:</strong> <%= project.organization_name %></p>
+          <p><strong>Location:</strong> <%= project.location %></p>
+          <p>
+            <strong>Date:</strong>
+            <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+          </p>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p>No service projects found.</p>
+  <% } %>
 </section>
 <%- include('partials/footer') %>
