@@ -1,27 +1,29 @@
 import pool from '../db.js';
 
-const fallbackCategories = [
-  { category_id: 1, category_name: 'Environmental' },
-  { category_id: 2, category_name: 'Educational' },
-  { category_id: 3, category_name: 'Community Service' },
-  { category_id: 4, category_name: 'Health and Wellness' },
-];
-
+// Get all categories
 const getAllCategories = async () => {
   try {
-    const query = 'SELECT * FROM categories ORDER BY category_name';
+    const query = `
+      SELECT category_id, category_name
+      FROM categories
+      ORDER BY category_name ASC
+    `;
     const result = await pool.query(query);
-    return result.rows.length > 0 ? result.rows : fallbackCategories;
+    return result.rows;
   } catch (error) {
     console.error('Error loading categories:', error.message);
-    return fallbackCategories;
+    throw error;
   }
 };
 
-// 1. Obtener una categoría por su ID
+// Get a single category by ID
 const getCategoryById = async (categoryId) => {
   try {
-    const query = 'SELECT * FROM categories WHERE category_id = $1';
+    const query = `
+      SELECT category_id, category_name
+      FROM categories
+      WHERE category_id = $1
+    `;
     const result = await pool.query(query, [categoryId]);
     return result.rows[0] || null;
   } catch (error) {
@@ -30,7 +32,7 @@ const getCategoryById = async (categoryId) => {
   }
 };
 
-// 2. Obtener todas las categorías de un proyecto dado
+// Get all categories for a given project
 const getCategoriesByProjectId = async (projectId) => {
   try {
     const query = `
@@ -38,7 +40,7 @@ const getCategoriesByProjectId = async (projectId) => {
       FROM categories c
       JOIN project_categories pc ON c.category_id = pc.category_id
       WHERE pc.project_id = $1
-      ORDER BY c.category_name
+      ORDER BY c.category_name ASC
     `;
     const result = await pool.query(query, [projectId]);
     return result.rows;
@@ -48,7 +50,7 @@ const getCategoriesByProjectId = async (projectId) => {
   }
 };
 
-// 3. Obtener todos los proyectos de una categoría dada
+// Get all projects in a given category
 const getProjectsByCategoryId = async (categoryId) => {
   try {
     const query = `
@@ -56,7 +58,7 @@ const getProjectsByCategoryId = async (categoryId) => {
       FROM projects p
       JOIN project_categories pc ON p.project_id = pc.project_id
       WHERE pc.category_id = $1
-      ORDER BY p.project_id
+      ORDER BY p.project_id ASC
     `;
     const result = await pool.query(query, [categoryId]);
     return result.rows;
