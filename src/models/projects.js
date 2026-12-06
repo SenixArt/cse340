@@ -4,7 +4,7 @@ import pool from '../db.js';
 const getAllProjects = async () => {
   try {
     const query = `
-      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date,
+      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date, p.image_filename,
              o.name AS organization_name
       FROM projects p
       JOIN organizations o ON p.organization_id = o.organization_id
@@ -22,7 +22,7 @@ const getAllProjects = async () => {
 const getUpcomingProjects = async (numberOfProjects = 5) => {
   try {
     const upcomingQuery = `
-      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date,
+      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date, p.image_filename,
              o.name AS organization_name
       FROM projects p
       JOIN organizations o ON p.organization_id = o.organization_id
@@ -36,7 +36,7 @@ const getUpcomingProjects = async (numberOfProjects = 5) => {
     }
 
     const fallbackQuery = `
-      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date,
+      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date, p.image_filename,
              o.name AS organization_name
       FROM projects p
       JOIN organizations o ON p.organization_id = o.organization_id
@@ -55,10 +55,12 @@ const getUpcomingProjects = async (numberOfProjects = 5) => {
 const getProjectsByOrganizationId = async (organizationId) => {
   try {
     const query = `
-      SELECT project_id, organization_id, title, description, location, date
-      FROM projects
-      WHERE organization_id = $1
-      ORDER BY date ASC
+      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date, p.image_filename,
+             o.name AS organization_name
+      FROM projects p
+      JOIN organizations o ON p.organization_id = o.organization_id
+      WHERE p.organization_id = $1
+      ORDER BY p.date ASC
     `;
     const result = await pool.query(query, [organizationId]);
     return result.rows;
@@ -72,7 +74,7 @@ const getProjectsByOrganizationId = async (organizationId) => {
 const getProjectDetails = async (projectId) => {
   try {
     const query = `
-      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date,
+      SELECT p.project_id, p.organization_id, p.title, p.description, p.location, p.date, p.image_filename,
              o.name AS organization_name
       FROM projects p
       JOIN organizations o ON p.organization_id = o.organization_id
