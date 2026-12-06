@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<section class="page-section error-page">
+  <h2>500 - Internal Server Error</h2>
+  <p><%= message || 'Something went wrong on the server. Please try again later.' %></p>
+  <% if (error) { %>
+    <pre class="error-details"><%= error.stack %></pre>
+  <% } %>
+  <p><a href="/" class="back-link">&larr; Return to Home</a></p>
+</section>
+<%- include('../partials/footer') %>
