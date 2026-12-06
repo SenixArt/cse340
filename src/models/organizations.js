@@ -1,36 +1,47 @@
-import pool from '../db.js';
+import {
+  getAllOrganizations,
+  getOrganizationDetails,
+} from '../models/organizations.js';
+import { getProjectsByOrganizationId } from '../models/projects.js';
 
-// Get all partner organizations
-const getAllOrganizations = async () => {
+const showOrganizationsPage = async (req, res, next) => {
   try {
-    const query = `
-      SELECT organization_id, name, description, contact_email, logo_filename
-      FROM organizations
-      ORDER BY name ASC
-    `;
-    const result = await pool.query(query);
-    return result.rows;
+    const organizations = await getAllOrganizations();
+    res.render('organizations', {
+      title: 'Partner Organizations',
+      organizations,
+    });
   } catch (error) {
-    console.error('Error loading organizations:', error.message);
-    throw error;
+    next(error);
   }
 };
 
-// Get a single organization by ID
-const getOrganizationDetails = async (organizationId) => {
+const showOrganizationDetailsPage = async (req, res, next) => {
   try {
-    const query = `
-      SELECT organization_id, name, description, contact_email, logo_filename
-      FROM organizations
-      WHERE organization_id = $1
-    `;
-    const result = await pool.query(query, [organizationId]);
-    return result.rows[0] || null;
+    const organizationId = Number(req.params.id);
+    if (!Number.isInteger(organizationId) || organizationId <= 0) {
+      const err = new Error('Organization not found');
+      err.status = 404;
+      return next(err);
+    }
+
+    const organizationDetails = await getOrganizationDetails(organizationId);
+    if (!organizationDetails) {
+      const err = new Error('Organization not found');
+      err.status = 404;
+      return next(err);
+    }
+
+    const projects = await getProjectsByOrganizationId(organizationId);
+
+    res.render('organization', {
+      title: organizationDetails.name,
+      organizationDetails,
+      projects,
+    });
   } catch (error) {
-    console.error('Error loading organization details:', error.message);
-    throw error;
+    next(error);
   }
 };
 
-export { getAllOrganizations, getOrganizationDetails };
-export default getAllOrganizations;
+export { showOrganizationsPage, showOrganizationDetailsPage };
