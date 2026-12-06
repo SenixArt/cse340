@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+<section class="page-section detail-page">
+  <p><a href="/organizations" class="back-link">&larr; Back to Partner Organizations</a></p>
+
+  <article class="detail-card">
+    <div class="detail-header">
+      <% if (organizationDetails.logo_filename) { %>
+        <img
+          src="/images/<%= organizationDetails.logo_filename %>"
+          alt="<%= organizationDetails.name %> logo"
+          class="detail-logo"
+        >
+      <% } %>
+      <div>
+        <h2><%= organizationDetails.name %></h2>
+        <p>
+          <strong>Contact:</strong>
+          <a href="mailto:<%= organizationDetails.contact_email %>">
+            <%= organizationDetails.contact_email %>
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <p class="detail-description"><%= organizationDetails.description %></p>
+
+    <h3>Service Projects</h3>
+    <% if (projects && projects.length > 0) { %>
+      <ul class="linked-list">
+        <% projects.forEach((project) => { %>
+          <li>
+            <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+            <% if (project.date) { %>
+              <span class="meta-text">
+                — <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) %>
+              </span>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>No service projects are currently listed for this organization.</p>
+    <% } %>
+  </article>
+</section>
+<%- include('partials/footer') %>
