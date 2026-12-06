@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<section class="page-section detail-page">
+  <p><a href="/categories" class="back-link">&larr; Back to Categories</a></p>
+
+  <article class="detail-card">
+    <h2><%= category.category_name %></h2>
+
+    <h3>Service Projects in <%= category.category_name %></h3>
+    <% if (projects && projects.length > 0) { %>
+      <ul class="linked-list">
+        <% projects.forEach((project) => { %>
+          <li>
+            <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+            <% if (project.date) { %>
+              <span class="meta-text">
+                — <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) %>
+              </span>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>No service projects are currently listed in this category.</p>
+    <% } %>
+  </article>
+</section>
+<%- include('partials/footer') %>
