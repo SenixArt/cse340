@@ -6,14 +6,23 @@
     <div class="card-grid">
       <% organizations.forEach((organization) => { %>
         <article class="card">
-          <img
-            src="/images/<%= organization.logo_filename %>"
-            alt="<%= organization.name %> logo"
-            class="card-image"
-          >
-          <h3><%= organization.name %></h3>
+          <a href="/organization/<%= organization.organization_id %>" class="card-link">
+            <% if (organization.logo_filename) { %>
+              <img
+                src="/images/<%= organization.logo_filename %>"
+                alt="<%= organization.name %> logo"
+                class="card-image"
+              >
+            <% } %>
+            <h3><%= organization.name %></h3>
+          </a>
           <p><%= organization.description %></p>
           <p><strong>Contact:</strong> <%= organization.contact_email %></p>
+          <p>
+            <a href="/organization/<%= organization.organization_id %>" class="detail-link">
+              View Organization Details &rarr;
+            </a>
+          </p>
         </article>
       <% }) %>
     </div>
