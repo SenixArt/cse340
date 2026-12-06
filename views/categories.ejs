@@ -1,12 +1,14 @@
 <%- include('partials/header') %>
 <section class="page-section">
-  <h1><%= title %></h1>
+  <h2><%= title %></h2>
 
   <% if (categories && categories.length > 0) { %>
     <ul class="category-list">
       <% categories.forEach((category) => { %>
-        <li class="category-item">
-          <%= category.category_name %>
+        <li class="category-list-item">
+          <a href="/category/<%= category.category_id %>" class="category-card-link">
+            <%= category.category_name %>
+          </a>
         </li>
       <% }) %>
     </ul>
