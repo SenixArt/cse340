@@ -1,47 +1,36 @@
-import {
-  getAllOrganizations,
-  getOrganizationDetails,
-} from '../models/organizations.js';
-import { getProjectsByOrganizationId } from '../models/projects.js';
+import pool from '../db.js';
 
-const showOrganizationsPage = async (req, res, next) => {
+// Get all partner organizations
+const getAllOrganizations = async () => {
   try {
-    const organizations = await getAllOrganizations();
-    res.render('organizations', {
-      title: 'Partner Organizations',
-      organizations,
-    });
+    const query = `
+      SELECT organization_id, name, description, contact_email, logo_filename
+      FROM organizations
+      ORDER BY name ASC
+    `;
+    const result = await pool.query(query);
+    return result.rows;
   } catch (error) {
-    next(error);
+    console.error('Error loading organizations:', error.message);
+    throw error;
   }
 };
 
-const showOrganizationDetailsPage = async (req, res, next) => {
+// Get a single organization by ID
+const getOrganizationDetails = async (organizationId) => {
   try {
-    const organizationId = Number(req.params.id);
-    if (!Number.isInteger(organizationId) || organizationId <= 0) {
-      const err = new Error('Organization not found');
-      err.status = 404;
-      return next(err);
-    }
-
-    const organizationDetails = await getOrganizationDetails(organizationId);
-    if (!organizationDetails) {
-      const err = new Error('Organization not found');
-      err.status = 404;
-      return next(err);
-    }
-
-    const projects = await getProjectsByOrganizationId(organizationId);
-
-    res.render('organization', {
-      title: organizationDetails.name,
-      organizationDetails,
-      projects,
-    });
+    const query = `
+      SELECT organization_id, name, description, contact_email, logo_filename
+      FROM organizations
+      WHERE organization_id = $1
+    `;
+    const result = await pool.query(query, [organizationId]);
+    return result.rows[0] || null;
   } catch (error) {
-    next(error);
+    console.error('Error loading organization details:', error.message);
+    throw error;
   }
 };
 
-export { showOrganizationsPage, showOrganizationDetailsPage };
+export { getAllOrganizations, getOrganizationDetails };
+export default getAllOrganizations;
