@@ -68,6 +68,83 @@ const getProjectsByCategoryId = async (categoryId) => {
   }
 };
 
+// Create a new category
+const createCategory = async (categoryName) => {
+  try {
+    const query = `
+      INSERT INTO categories (category_name)
+      VALUES ($1)
+      RETURNING category_id
+    `;
+    const result = await pool.query(query, [categoryName]);
+    if (result.rows.length === 0) {
+      throw new Error('Failed to create category');
+    }
+    return result.rows[0].category_id;
+  } catch (error) {
+    console.error('Error creating category:', error.message);
+    throw error;
+  }
+};
+
+// Update an existing category
+const updateCategory = async (categoryId, categoryName) => {
+  try {
+    const query = `
+      UPDATE categories
+      SET category_name = $1
+      WHERE category_id = $2
+      RETURNING category_id
+    `;
+    const result = await pool.query(query, [categoryName, categoryId]);
+    if (result.rows.length === 0) {
+      throw new Error('Category not found');
+    }
+    return result.rows[0].category_id;
+  } catch (error) {
+    console.error('Error updating category:', error.message);
+    throw error;
+  }
+};
+
+// Assign a single category to a project
+const assignCategoryToProject = async (categoryId, projectId) => {
+  try {
+    const query = `
+      INSERT INTO project_categories (category_id, project_id)
+      VALUES ($1, $2)
+    `;
+    await pool.query(query, [categoryId, projectId]);
+  } catch (error) {
+    console.error('Error assigning category to project:', error.message);
+    throw error;
+  }
+};
+
+// Update all category assignments for a project
+const updateCategoryAssignments = async (projectId, categoryIds = []) => {
+  try {
+    const deleteQuery = `
+      DELETE FROM project_categories
+      WHERE project_id = $1
+    `;
+    await pool.query(deleteQuery, [projectId]);
+
+    const normalizedIds = Array.isArray(categoryIds)
+      ? categoryIds
+      : categoryIds
+      ? [categoryIds]
+      : [];
+
+    for (const categoryId of normalizedIds) {
+      await assignCategoryToProject(categoryId, projectId);
+    }
+  } catch (error) {
+    console.error('Error updating category assignments:', error.message);
+    throw error;
+  }
+};
+
 const getCategories = getAllCategories;
 
 export {
@@ -76,5 +153,9 @@ export {
   getCategoryById,
   getCategoriesByProjectId,
   getProjectsByCategoryId,
+  createCategory,
+  updateCategory,
+  assignCategoryToProject,
+  updateCategoryAssignments,
 };
 export default getAllCategories;
