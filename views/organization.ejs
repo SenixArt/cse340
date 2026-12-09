@@ -41,6 +41,14 @@
     <% } else { %>
       <p>No service projects are currently listed for this organization.</p>
     <% } %>
+
+    <% if (locals.user && locals.user.role_name === 'admin') { %>
+      <p>
+        <a href="/edit-organization/<%= organizationDetails.organization_id %>" class="btn">
+          Edit Organization
+        </a>
+      </p>
+    <% } %>
   </article>
 </section>
 <%- include('partials/footer') %>
