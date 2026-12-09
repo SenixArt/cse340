@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<section class="page-section">
+  <h2><%= title %></h2>
+  <form action="/edit-organization/<%= organizationDetails.organization_id %>" method="POST" class="auth-form">
+    <div class="form-group">
+      <label for="name">Organization Name</label>
+      <input type="text" id="name" name="name" required minlength="3" maxlength="150" value="<%= organizationDetails.name %>">
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" required maxlength="500"><%= organizationDetails.description %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="contactEmail">Contact Email</label>
+      <input type="email" id="contactEmail" name="contactEmail" required value="<%= organizationDetails.contact_email %>">
+    </div>
+
+    <div class="form-group">
+      <label for="logoFilename">Logo Filename</label>
+      <input type="text" id="logoFilename" name="logoFilename" value="<%= organizationDetails.logo_filename || '' %>">
+    </div>
+
+    <button type="submit" class="btn">Update Organization</button>
+  </form>
+</section>
+<%- include('partials/footer') %>
