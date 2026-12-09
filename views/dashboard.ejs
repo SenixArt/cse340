@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<main class="dashboard">
+  <h1><%= title %></h1>
+
+  <section class="user-info">
+    <h2>Welcome, <%= locals.name || (locals.user ? locals.user.name : 'User') %>!</h2>
+    <p><strong>Name:</strong> <%= locals.name || (locals.user ? locals.user.name : '') %></p>
+    <p><strong>Email:</strong> <%= locals.email || (locals.user ? locals.user.email : '') %></p>
+  </section>
+
+  <% if (locals.user && locals.user.role_name === 'admin') { %>
+    <section class="admin-actions">
+      <h2>Admin Tools</h2>
+      <p>You have administrator access to manage user accounts.</p>
+      <a href="/users" class="btn">View All Registered Users</a>
+    </section>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>
