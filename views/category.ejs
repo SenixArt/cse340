@@ -22,6 +22,14 @@
     <% } else { %>
       <p>No service projects are currently listed in this category.</p>
     <% } %>
+
+    <% if (locals.user && locals.user.role_name === 'admin') { %>
+      <p>
+        <a href="/edit-category/<%= category.category_id %>" class="btn">
+          Edit Category
+        </a>
+      </p>
+    <% } %>
   </article>
 </section>
 <%- include('partials/footer') %>
