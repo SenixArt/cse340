@@ -17,7 +17,6 @@ import {
   showEditCategoryForm,
   processEditCategoryForm,
 } from './categories.js';
-import { testErrorPage } from './errors.js';
 
 const router = express.Router();
 
@@ -37,4 +36,7 @@ router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 router.get('/new-category', showNewCategoryForm);
 router.post('/new-category', categoryValidation, processNewCategoryForm);
-router.
+router.get('/edit-category/:id', showEditCategoryForm);
+router.post('/edit-category/:id', categoryValidation, processEditCategoryForm);
+
+export default router;
