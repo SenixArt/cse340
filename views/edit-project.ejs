@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+<section class="page-section">
+  <h2><%= title %></h2>
+  <form action="/edit-project/<%= project.project_id %>" method="POST" class="auth-form">
+    <div class="form-group">
+      <label for="title">Project Title</label>
+      <input type="text" id="title" name="title" required minlength="3" maxlength="200" value="<%= project.title %>">
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" required maxlength="1000"><%= project.description %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" required maxlength="200" value="<%= project.location %>">
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date</label>
+      <input
+        type="date"
+        id="date"
+        name="date"
+        required
+        value="<%= project.date ? new Date(project.date).toISOString().split('T')[0] : '' %>"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="organizationId">Organization</label>
+      <select id="organizationId" name="organizationId" required>
+        <% organizations.forEach((org) => { %>
+          <option value="<%= org.organization_id %>" <%= Number(project.organization_id) === Number(org.organization_id) ? 'selected' : '' %>>
+            <%= org.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <button type="submit" class="btn">Update Project</button>
+  </form>
+</section>
+<%- include('partials/footer') %>
