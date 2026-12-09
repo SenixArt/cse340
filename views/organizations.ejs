@@ -2,6 +2,10 @@
 <section class="page-section">
   <h2><%= title %></h2>
 
+  <% if (locals.user && locals.user.role_name === 'admin') { %>
+    <p><a href="/new-organization" class="btn">Add New Organization</a></p>
+  <% } %>
+
   <% if (organizations && organizations.length > 0) { %>
     <div class="card-grid">
       <% organizations.forEach((organization) => { %>
