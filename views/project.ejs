@@ -41,6 +41,14 @@
         <p>No categories assigned to this project.</p>
       <% } %>
     </div>
+
+    <% if (locals.user && locals.user.role_name === 'admin') { %>
+      <p>
+        <a href="/edit-project/<%= project.project_id %>" class="btn">
+          Edit Project
+        </a>
+      </p>
+    <% } %>
   </article>
 </section>
 <%- include('partials/footer') %>
