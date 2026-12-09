@@ -1,4 +1,5 @@
 -- Drop tables in reverse dependency order for clean re-creation
+DROP TABLE IF EXISTS project_volunteers CASCADE;
 DROP TABLE IF EXISTS project_categories CASCADE;
 DROP TABLE IF EXISTS projects CASCADE;
 DROP TABLE IF EXISTS categories CASCADE;
@@ -127,3 +128,11 @@ CREATE TABLE IF NOT EXISTS users (
 UPDATE users
 SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
 WHERE email = 'admin@example.com';
+
+-- 7. Junction table for Many-to-Many relationship between Users and Projects (Volunteers)
+CREATE TABLE IF NOT EXISTS project_volunteers (
+  user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  project_id INTEGER NOT NULL REFERENCES projects(project_id) ON DELETE CASCADE,
+  volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, project_id)
+);
