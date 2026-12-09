@@ -1,36 +1,66 @@
-import pool from '../db.js';
+import db from './db.js';
 
-// Get all partner organizations
 const getAllOrganizations = async () => {
-  try {
-    const query = `
-      SELECT organization_id, name, description, contact_email, logo_filename
-      FROM organizations
-      ORDER BY name ASC
-    `;
-    const result = await pool.query(query);
-    return result.rows;
-  } catch (error) {
-    console.error('Error loading organizations:', error.message);
-    throw error;
-  }
+  const query = `
+    SELECT organization_id, name, description, contact_email, logo_filename
+    FROM organizations
+    ORDER BY name ASC;
+  `;
+  const result = await db.query(query);
+  return result.rows;
 };
 
-// Get a single organization by ID
 const getOrganizationDetails = async (organizationId) => {
-  try {
-    const query = `
-      SELECT organization_id, name, description, contact_email, logo_filename
-      FROM organizations
-      WHERE organization_id = $1
-    `;
-    const result = await pool.query(query, [organizationId]);
-    return result.rows[0] || null;
-  } catch (error) {
-    console.error('Error loading organization details:', error.message);
-    throw error;
-  }
+  const query = `
+    SELECT organization_id, name, description, contact_email, logo_filename
+    FROM organizations
+    WHERE organization_id = $1;
+  `;
+  const result = await db.query(query, [organizationId]);
+  return result.rows[0] || null;
 };
 
-export { getAllOrganizations, getOrganizationDetails };
-export default getAllOrganizations;
+const createOrganization = async (name, description, contactEmail, logoFilename) => {
+  const query = `
+    INSERT INTO organizations (name, description, contact_email, logo_filename)
+    VALUES ($1, $2, $3, $4)
+    RETURNING organization_id;
+  `;
+  const result = await db.query(query, [
+    name,
+    description,
+    contactEmail,
+    logoFilename,
+  ]);
+  return result.rows[0].organization_id;
+};
+
+const updateOrganization = async (
+  organizationId,
+  name,
+  description,
+  contactEmail,
+  logoFilename
+) => {
+  const query = `
+    UPDATE organizations
+    SET name = $1, description = $2, contact_email = $3, logo_filename = $4
+    WHERE organization_id = $5
+    RETURNING organization_id;
+  `;
+  const result = await db.query(query, [
+    name,
+    description,
+    contactEmail,
+    logoFilename,
+    organizationId,
+  ]);
+  return result.rows[0];
+};
+
+export {
+  getAllOrganizations,
+  getOrganizationDetails,
+  createOrganization,
+  updateOrganization,
+};
