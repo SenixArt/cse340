@@ -9,8 +9,13 @@ import {
   showProjectDetailsPage,
 } from './projects.js';
 import {
+  categoryValidation,
   showCategoriesPage,
   showCategoryDetailsPage,
+  showNewCategoryForm,
+  processNewCategoryForm,
+  showEditCategoryForm,
+  processEditCategoryForm,
 } from './categories.js';
 import { testErrorPage } from './errors.js';
 
@@ -30,8 +35,6 @@ router.get('/project/:id', showProjectDetailsPage);
 // Categories
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
-
-// Error test route
-router.get('/test-error', testErrorPage);
-
-export default router;
+router.get('/new-category', showNewCategoryForm);
+router.post('/new-category', categoryValidation, processNewCategoryForm);
+router.
