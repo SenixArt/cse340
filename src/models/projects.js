@@ -7,11 +7,6 @@ import {
 } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
-import {
-  addVolunteer,
-  removeVolunteer,
-  isUserVolunteering,
-} from '../models/volunteers.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -76,17 +71,10 @@ const showProjectDetailsPage = async (req, res, next) => {
 
     const categories = await getCategoriesByProjectId(projectId);
 
-    let isVolunteering = false;
-    if (req.session && req.session.user) {
-      const userId = req.session.user.user_id || req.session.user.id;
-      isVolunteering = await isUserVolunteering(userId, projectId);
-    }
-
     res.render('project', {
       title: project.title,
       project,
       categories,
-      isVolunteering,
     });
   } catch (error) {
     next(error);
@@ -175,54 +163,6 @@ const processEditProjectForm = async (req, res, next) => {
   }
 };
 
-const processAddVolunteer = async (req, res, next) => {
-  try {
-    const projectId = Number(req.params.id);
-    if (!Number.isInteger(projectId) || projectId <= 0) {
-      const err = new Error('Service project not found');
-      err.status = 404;
-      return next(err);
-    }
-
-    const project = await getProjectDetails(projectId);
-    if (!project) {
-      const err = new Error('Service project not found');
-      err.status = 404;
-      return next(err);
-    }
-
-    const userId = req.session.user.user_id || req.session.user.id;
-    await addVolunteer(userId, projectId);
-    req.flash('success', 'You have signed up to volunteer for this project!');
-    return res.redirect(`/project/${projectId}`);
-  } catch (error) {
-    next(error);
-  }
-};
-
-const processRemoveVolunteer = async (req, res, next) => {
-  try {
-    const projectId = Number(req.params.id);
-    if (!Number.isInteger(projectId) || projectId <= 0) {
-      const err = new Error('Service project not found');
-      err.status = 404;
-      return next(err);
-    }
-
-    const userId = req.session.user.user_id || req.session.user.id;
-    await removeVolunteer(userId, projectId);
-    req.flash('success', 'You have been removed as a volunteer for this project.');
-
-    if (req.query.redirect === 'dashboard') {
-      return res.redirect('/dashboard');
-    }
-
-    return res.redirect(`/project/${projectId}`);
-  } catch (error) {
-    next(error);
-  }
-};
-
 export {
   projectValidation,
   showProjectsPage,
@@ -231,6 +171,4 @@ export {
   processNewProjectForm,
   showEditProjectForm,
   processEditProjectForm,
-  processAddVolunteer,
-  processRemoveVolunteer,
 };
