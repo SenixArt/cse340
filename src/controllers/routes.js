@@ -17,6 +17,8 @@ import {
   processNewProjectForm,
   showEditProjectForm,
   processEditProjectForm,
+  processAddVolunteer,
+  processRemoveVolunteer,
 } from './projects.js';
 import {
   categoryValidation,
@@ -88,6 +90,8 @@ router.post(
 // Service Projects
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
+router.get('/project/:id/volunteer', requireLogin, processAddVolunteer);
+router.get('/project/:id/unvolunteer', requireLogin, processRemoveVolunteer);
 router.get(
   '/new-project',
   requireLogin,
