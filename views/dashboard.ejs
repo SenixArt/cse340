@@ -7,6 +7,34 @@
     <p><strong>Role:</strong> <%= user.role_name %></p>
   </div>
 
+  <div class="dashboard-info volunteering-section">
+    <h3>My Volunteer Projects</h3>
+    <% if (volunteeredProjects && volunteeredProjects.length > 0) { %>
+      <ul class="linked-list">
+        <% volunteeredProjects.forEach((project) => { %>
+          <li class="volunteer-list-item">
+            <div>
+              <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+              <p class="meta-text">
+                <%= project.organization_name %> &bull; <%= project.location %> &bull;
+                <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+              </p>
+            </div>
+            <a
+              href="/project/<%= project.project_id %>/unvolunteer?redirect=dashboard"
+              class="btn btn-remove"
+            >
+              Remove Volunteer
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>You have not volunteered for any service projects yet.</p>
+      <p><a href="/projects" class="btn">Browse Service Projects</a></p>
+    <% } %>
+  </div>
+
   <% if (locals.user && locals.user.role_name === 'admin') { %>
     <div class="admin-actions">
       <h3>Admin Panel</h3>
