@@ -42,6 +42,26 @@
       <% } %>
     </div>
 
+    <% if (locals.user) { %>
+      <div class="volunteer-section">
+        <h3>Volunteer</h3>
+        <% if (isVolunteering) { %>
+          <p class="volunteer-status">You are volunteering for this project.</p>
+          <p>
+            <a href="/project/<%= project.project_id %>/unvolunteer" class="btn btn-remove">
+              Remove Myself as a Volunteer
+            </a>
+          </p>
+        <% } else { %>
+          <p>
+            <a href="/project/<%= project.project_id %>/volunteer" class="btn">
+              Volunteer for this Project
+            </a>
+          </p>
+        <% } %>
+      </div>
+    <% } %>
+
     <% if (locals.user && locals.user.role_name === 'admin') { %>
       <p>
         <a href="/edit-project/<%= project.project_id %>" class="btn">
