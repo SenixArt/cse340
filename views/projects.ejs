@@ -1,46 +1,74 @@
 <%- include('partials/header') %>
-<section class="page-section">
-  <h2><%= title %></h2>
+<section class="page-section detail-page">
+  <p><a href="/projects" class="back-link">&larr; Back to Service Projects</a></p>
 
-  <% if (locals.user && locals.user.role_name === 'admin') { %>
-    <p><a href="/new-project" class="btn">Add New Project</a></p>
-  <% } %>
+  <article class="detail-card">
+    <h2><%= project.title %></h2>
 
-  <% if (projects && projects.length > 0) { %>
-    <div class="card-grid">
-      <% projects.forEach((project) => { %>
-        <article class="card">
-          <h3>
-            <a href="/project/<%= project.project_id %>" class="card-link">
-              <%= project.title %>
-            </a>
-          </h3>
-          <p>
-            <strong>Partner Organization:</strong>
-            <a href="/organization/<%= project.organization_id %>" class="detail-link">
-              <%= project.organization_name %>
-            </a>
-          </p>
-          <% if (project.date) { %>
-            <p>
-              <strong>Date:</strong>
-              <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) %>
-            </p>
-          <% } %>
-          <% if (project.location) { %>
-            <p><strong>Location:</strong> <%= project.location %></p>
-          <% } %>
-          <p><%= project.description %></p>
-          <p>
-            <a href="/project/<%= project.project_id %>" class="detail-link">
-              View Project Details &rarr;
-            </a>
-          </p>
-        </article>
-      <% }) %>
+    <div class="detail-meta">
+      <p>
+        <strong>Partner Organization:</strong>
+        <a href="/organization/<%= project.organization_id %>" class="detail-link">
+          <%= project.organization_name %>
+        </a>
+      </p>
+      <% if (project.date) { %>
+        <p>
+          <strong>Date:</strong>
+          <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) %>
+        </p>
+      <% } %>
+      <% if (project.location) { %>
+        <p><strong>Location:</strong> <%= project.location %></p>
+      <% } %>
     </div>
-  <% } else { %>
-    <p>No upcoming service projects found.</p>
-  <% } %>
+
+    <p class="detail-description"><%= project.description %></p>
+
+    <div class="category-tags-section">
+      <h3>Categories</h3>
+      <% if (categories && categories.length > 0) { %>
+        <ul class="category-tags" aria-label="Project categories">
+          <% categories.forEach((category) => { %>
+            <li>
+              <a href="/category/<%= category.category_id %>" class="category-tag">
+                <%= category.category_name %>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>No categories assigned to this project.</p>
+      <% } %>
+    </div>
+
+    <% if (locals.user) { %>
+      <div class="volunteer-section">
+        <h3>Volunteer</h3>
+        <% if (isVolunteering) { %>
+          <p class="volunteer-status">You are volunteering for this project.</p>
+          <p>
+            <a href="/project/<%= project.project_id %>/unvolunteer" class="btn btn-remove">
+              Remove Myself as a Volunteer
+            </a>
+          </p>
+        <% } else { %>
+          <p>
+            <a href="/project/<%= project.project_id %>/volunteer" class="btn">
+              Volunteer for this Project
+            </a>
+          </p>
+        <% } %>
+      </div>
+    <% } %>
+
+    <% if (locals.user && locals.user.role_name === 'admin') { %>
+      <p>
+        <a href="/edit-project/<%= project.project_id %>" class="btn">
+          Edit Project
+        </a>
+      </p>
+    <% } %>
+  </article>
 </section>
 <%- include('partials/footer') %>
