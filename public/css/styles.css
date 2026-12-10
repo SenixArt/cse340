@@ -574,3 +574,41 @@ select:focus-visible {
     font-size: 0.9rem;
   }
 }
+
+/* Volunteer Section & Dashboard List */
+.volunteer-section {
+  padding: 1.15rem 1.25rem;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--secondary-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.volunteer-status {
+  color: #1b4332;
+  font-weight: 600;
+}
+
+.volunteering-section {
+  max-width: 720px;
+}
+
+.volunteer-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-remove {
+  background-color: #b91c1c;
+}
+
+.btn-remove:hover {
+  background-color: #991b1b;
+  box-shadow: 0 4px 10px rgba(185, 28, 28, 0.2);
+}
