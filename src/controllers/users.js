@@ -6,6 +6,7 @@ import {
   authenticateUser,
   getAllUsers,
 } from '../models/users.js';
+import { getVolunteeredProjectsByUserId } from '../models/volunteers.js';
 
 const registrationValidation = [
   body('name')
@@ -149,14 +150,22 @@ const processLogout = (req, res, next) => {
   });
 };
 
-const showDashboard = (req, res) => {
-  const user = req.session.user;
-  res.render('dashboard', {
-    title: 'Dashboard',
-    name: user.name,
-    email: user.email,
-    user,
-  });
+const showDashboard = async (req, res, next) => {
+  try {
+    const user = req.session.user;
+    const userId = user.user_id || user.id;
+    const volunteeredProjects = await getVolunteeredProjectsByUserId(userId);
+
+    res.render('dashboard', {
+      title: 'Dashboard',
+      name: user.name,
+      email: user.email,
+      user,
+      volunteeredProjects,
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 const showUsersPage = async (req, res, next) => {
